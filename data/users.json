@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1779188499767,
+    "username": "nithwikreddy",
+    "email": "nithwik@gmail.com",
+    "password": "$2b$10$7aSttSkzEz66e8nzsKJ3WO40Go6uIr7.w70tnOF.C8tZbpPfk7voi",
+    "createdAt": "2026-05-19T11:01:39.767Z"
+  },
+  {
+    "id": 1779341589022,
+    "username": "user2",
+    "email": "user2@gmail.com",
+    "password": "$2b$10$O4FPGD90p7S0o5P3nhu9meCJIm575CAPhbc8/.RrdIp.lfQ3/stI.",
+    "createdAt": "2026-05-21T05:33:09.022Z"
+  }
+]

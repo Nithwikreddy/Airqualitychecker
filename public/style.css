@@ -1,0 +1,273 @@
+*{
+    box-sizing: border-box;
+}
+
+html, body{
+    margin: 0;
+    padding: 0;
+    height: 100%;
+}
+
+.header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 20px 30px;
+    position: relative;
+}
+
+.header h1{
+    margin: 0;
+}
+.input-fields{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 6vh;
+    height: auto;
+    position: relative;
+    z-index: 2;
+    gap: 10px;
+}
+
+.lat, .lon{
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 5px;
+    
+}
+
+.inputlat, .inputlon{
+    height:50px;
+    width: 300px;
+    text-align: center;
+}
+
+.button{
+    margin-top:20px;
+    display:flex;
+    justify-content: center;
+}
+
+#check-btn{
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.results{
+    display: flex;
+    justify-content: center;
+}
+
+.aqi-list{
+    display: none;
+    position: fixed;
+    left: 50%;
+    top: 62vh;
+    transform: translateX(-50%);
+    margin: 0;
+    max-width: 420px;
+    width: min(420px, calc(100% - 32px));
+    background: rgba(8,18,34,0.62);
+    backdrop-filter: blur(8px) saturate(110%);
+    -webkit-backdrop-filter: blur(8px) saturate(110%);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 16px;
+    color: #eef4ff;
+    list-style: none;
+    overflow: hidden;
+    max-height: 34vh;
+    overflow-y: auto;
+    padding-bottom: 8px;
+    z-index: 60;
+}
+
+.aqi-list li{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    background: rgba(255,255,255,0.02);
+    backdrop-filter: none;
+}
+
+.aqi-list li:last-child{ border-bottom: none; }
+
+.aqi-list .label{
+    font-weight: 600;
+    font-style: italic;
+    opacity: 0.95;
+    color: rgba(230,238,248,0.95);
+}
+
+.aqi-list .value{
+    font-weight: 700;
+    min-width: 72px;
+    text-align: right;
+    color: rgba(223,233,255,0.95);
+}
+
+/* Actual value elements used in markup */
+.aqi-list .aqivalue,
+.aqi-list .covalue,
+.aqi-list .no2value,
+.aqi-list .o3value,
+.aqi-list .pm25value,
+.aqi-list .pm10value,
+.aqi-list .so2value{
+    display: inline-block;
+    min-width: 72px;
+    text-align: right;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* Highlight main AQI value */
+.aqi-list .value.aqi{
+    color: #ffd166;
+    font-size: 20px;
+}
+
+/* Page background image from provided URL */
+.background{
+    position: relative;
+    background-image: url(https://www.pixelstalk.net/wp-content/uploads/2016/07/Weather-Images-HD.jpg);
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    color: #fff;
+}
+
+/* Profile Section Styles */
+.profile-section {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    z-index: 100;
+}
+
+.profile-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.profile-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+.profile-btn.logged-in {
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: bold;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    position: relative;
+}
+
+.profile-btn.logged-in:hover {
+    transform: scale(1.1);
+}
+
+/* Auth buttons displayed when not logged in */
+.auth-buttons {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.login-btn {
+    background: transparent;
+    color: #ff7a1a;
+    border: 2px solid #ff7a1a;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.login-btn:hover {
+    background: rgba(255,122,26,0.06);
+}
+
+.signup-btn {
+    background: #ff7a1a;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.signup-btn:hover {
+    filter: brightness(0.95);
+}
+
+.profile-menu {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    background: rgba(20, 30, 50, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 15px;
+    min-width: 200px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    z-index: 110;
+}
+
+.profile-info {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 10px;
+}
+
+.profile-info p {
+    margin: 0;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.logout-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    border: none;
+    padding: 10px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);
+}

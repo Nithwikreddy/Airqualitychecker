@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Air Quality Checker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background">
+    <div class="header">
+        <div class="profile-section">
+            <button id="profile-btn" class="profile-btn">👤 Profile</button>
+            <div id="auth-buttons" class="auth-buttons">
+                <button id="login-btn" class="login-btn">Login</button>
+                <button id="signup-btn" class="signup-btn">Sign Up</button>
+            </div>
+            <div id="profile-menu" class="profile-menu" style="display:none;">
+                <div class="profile-info">
+                    <p id="profile-username"></p>
+                </div>
+                <button id="logout-btn" class="logout-btn">Logout</button>
+            </div>
+        </div>
+        <h1>AIR QUALITY CHECKER</h1>
+
+    </div>
+    <div class="input-fields">
+        <label for="latitude" class="lat">Latitude:</label>
+        <input type="text" id="latitude" placeholder="Enter Latitude" class="inputlat">
+
+               <label for="longitude" class="lon">Longitude:</label>
+               <input type="text" id="longitude" placeholder="Enter Longitude" class="inputlon">
+
+                <div class="button">
+        <button id="check-btn">Check Air Quality</button>
+    </div>
+
+    <ul class="aqi-list">
+    <li><span class="label">AQI:</span><span class="aqivalue"></span></li>
+    <li><span class="label">CO:</span><span class="covalue"></span></li>
+    <li><span class="label">NO2:</span><span class="no2value"></span></li>
+    <li><span class="label">O3:</span><span class="o3value"></span></li>
+    <li><span class="label">PM2.5:</span><span class="pm25value"></span></li>
+    <li><span class="label">PM10:</span><span class="pm10value"></span></li>
+    <li><span class="label">SO2:</span><span class="so2value"></span></li>
+  </ul>
+
+    </div>
+
+    
+</div>
+
+<script src="app.js"></script>
+    
+</body>
+</html>
